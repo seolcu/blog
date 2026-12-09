@@ -6,6 +6,7 @@ status: active
 verified_at: 2026-12-09
 verified_how: "Summary checked against the repository README on 2026-12-09. Installed with `npx skills add -g` and used on the author's Fedora 45 workstations."
 repo: "https://github.com/seolcu/no-ai-tells"
+license: "MIT"
 applies_to:
   agents: "any agent `npx skills` supports (Claude Code, Codex, Cursor, Gemini CLI, Copilot, ...); claude.ai via a zipped skill upload"
   needs: "Node.js 22.20+ for `npx skills`; Python 3 for the check script"
