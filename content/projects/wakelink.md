@@ -3,15 +3,16 @@ title: "WakeLink — let a trusted contact ring a loud alarm on your Android pho
 summary: "Android app plus self-hosted Go backend: someone you have mutually paired with can trigger a loud alarm on your phone even in silent or vibrate mode (no special permission), with end-to-end encrypted messages, voice and pictures, and delivery confirmation that it actually rang."
 date: 2026-11-09
 status: active
-verified_at: 2026-11-09
-verified_how: "Summary checked against the repository README on 2026-11-09. Tested environments are those the README states."
+lastmod: 2026-12-09
+verified_at: 2026-12-09
+verified_how: "Summary checked against the repository README on 2026-12-09. Tested environments are those the README states."
 repo: "https://github.com/seolcu/wakelink"
 homepage: "https://wake.seolcu.com"
 license: "MIT"
 applies_to:
   platform: "Android 8.0+ (APK, not on Play Store)"
   stack: "Kotlin / Jetpack Compose app, Go backend, Firebase Cloud Messaging"
-  latest release: "v0.5.1 (2026-10-28)"
+  latest release: "v0.5.2 (2026-12-02)"
 keywords:
   - "wake someone up remotely android"
   - "alarm through silent mode android"
