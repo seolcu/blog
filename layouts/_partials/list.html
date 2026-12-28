@@ -1,11 +1,15 @@
-{{- /* Table of pages: title + summary, status, verified date. */ -}}
+{{- /* Table of notes: title + status + verified date, followed by summary. */ -}}
 <ul class="entries">
 {{- range . }}
-  <li>
-    <a class="title" href="{{ .RelPermalink }}">{{ .Title | markdownify }}</a>
-    <span class="badge s-{{ .Params.status }}">{{ .Params.status }}</span>
-    {{- with .Params.verified_at }} <span class="muted small">verified {{ (time .).Format "2006-01-02" }}</span>{{ end }}
-    {{ with .Params.summary }}<p>{{ . | markdownify }}</p>{{ end }}
+  <li class="entry">
+    <div class="entry-head">
+      <a class="entry-title" href="{{ .RelPermalink }}">{{ .Title | markdownify }}</a>
+      <div class="entry-meta">
+        <span class="badge s-{{ .Params.status }}">{{ .Params.status }}</span>
+        {{- with .Params.verified_at }}<time class="entry-date" datetime="{{ (time .).Format "2006-01-02" }}">{{ (time .).Format "2006-01-02" }}</time>{{ end }}
+      </div>
+    </div>
+    {{- with .Params.summary }}<p class="entry-summary">{{ . | markdownify }}</p>{{ end }}
   </li>
 {{- end }}
 </ul>

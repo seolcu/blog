@@ -1,20 +1,54 @@
 {{ define "main" }}
-<article>
-  <h1>{{ .Title | markdownify }}</h1>
-  {{ with .Params.summary }}<p class="summary">{{ . | markdownify }}</p>{{ end }}
-  {{ partial "facts.html" . }}
-  {{ .Content }}
-  {{ with .Params.keywords }}
-  <section class="keywords">
-    <h2>Search terms</h2>
-    <ul>{{ range . }}<li><code>{{ . }}</code></li>{{ end }}</ul>
-  </section>
-  {{ end }}
-  <p class="support">
-  {{- if eq .Section "projects" }}If this project helped you, you can <a href="{{ .Params.repo }}">star it on GitHub</a>{{ with site.Params.sponsor }} or <a href="{{ . }}">sponsor the work</a>{{ end }}.
-  {{- else }}Written and verified by {{ site.Params.author }}.{{ with site.Params.sponsor }} If this page solved your problem, you can <a href="{{ . }}">support the work</a>.{{ end }}
-  {{- end }}</p>
-  <p class="muted small">Published {{ .Date.Format "2006-01-02" }} · last changed {{ .Lastmod.Format "2006-01-02" }}
-  {{- with .OutputFormats.Get "markdown" }} · <a href="{{ .RelPermalink }}">Markdown source</a>{{ end }}</p>
-</article>
+{{- $hasToc := strings.Contains .TableOfContents "<li>" }}
+<div class="article-layout{{ if $hasToc }} has-toc{{ end }}">
+  <article class="article-main">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ "/" | relURL }}">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="{{ (printf "/%s/" .Section) | relURL }}">{{ .Section | title }}</a>
+    </nav>
+
+    <header class="article-header">
+      <h1>{{ .Title | markdownify }}</h1>
+      {{ with .Params.summary }}<p class="summary">{{ . | markdownify }}</p>{{ end }}
+    </header>
+
+    {{ partial "facts.html" . }}
+
+    {{- if $hasToc }}
+    <details class="toc-inline">
+      <summary>On this page</summary>
+      {{ .TableOfContents }}
+    </details>
+    {{- end }}
+
+    <div class="prose">
+      {{ .Content }}
+    </div>
+
+    {{ with .Params.keywords }}
+    <section class="keywords">
+      <h2>Search terms</h2>
+      <ul>{{ range . }}<li><code>{{ . }}</code></li>{{ end }}</ul>
+    </section>
+    {{ end }}
+
+    <p class="support">
+    {{- if eq .Section "projects" }}If this project helped you, you can <a href="{{ .Params.repo }}">star it on GitHub</a>{{ with site.Params.sponsor }} or <a href="{{ . }}">sponsor the work</a>{{ end }}.
+    {{- else }}Written and verified by {{ site.Params.author }}.{{ with site.Params.sponsor }} If this page solved your problem, you can <a href="{{ . }}">support the work</a>.{{ end }}
+    {{- end }}</p>
+
+    <p class="article-colophon">Published <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time> · last changed <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "2006-01-02" }}</time>
+    {{- with .OutputFormats.Get "markdown" }} · <a href="{{ .RelPermalink }}">Markdown source</a>{{ end }}</p>
+  </article>
+
+  {{- if $hasToc }}
+  <aside class="toc-rail" aria-label="Table of contents">
+    <div class="toc-rail-inner">
+      <p class="toc-title">On this page</p>
+      {{ .TableOfContents }}
+    </div>
+  </aside>
+  {{- end }}
+</div>
 {{ end }}

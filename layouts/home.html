@@ -1,9 +1,37 @@
 {{ define "main" }}
+{{- $notes := (where site.RegularPages "Section" "notes").ByTitle }}
+{{- $projects := (where site.RegularPages "Section" "projects").ByTitle }}
 <section class="intro">
-  {{ .Content }}
+  <div class="intro-body">
+    {{ .Content }}
+  </div>
+  <nav class="index-bar" aria-label="Directory summary">
+    <a class="index-pill" href="#notes">
+      <span class="index-count">{{ len $notes }}</span>
+      <span>Verified notes</span>
+    </a>
+    <a class="index-pill" href="#projects">
+      <span class="index-count">{{ len $projects }}</span>
+      <span>Open-source projects</span>
+    </a>
+    <a class="index-pill index-pill-mono" href="{{ "/index.json" | relURL }}">index.json</a>
+    <a class="index-pill index-pill-mono" href="{{ "/llms-full.txt" | relURL }}">llms-full.txt</a>
+  </nav>
 </section>
-<h2><a href="{{ "/notes/" | relURL }}">Notes</a></h2>
-{{ partial "list.html" (where site.RegularPages "Section" "notes").ByTitle }}
-<h2><a href="{{ "/projects/" | relURL }}">Projects</a></h2>
-{{ partial "list.html" (where site.RegularPages "Section" "projects").ByTitle }}
+
+<section class="home-section" id="notes">
+  <div class="section-head">
+    <h2><a href="{{ "/notes/" | relURL }}">Notes</a></h2>
+    <span class="section-meta">{{ len $notes }} entries</span>
+  </div>
+  {{ partial "list.html" $notes }}
+</section>
+
+<section class="home-section" id="projects">
+  <div class="section-head">
+    <h2><a href="{{ "/projects/" | relURL }}">Projects</a></h2>
+    <span class="section-meta">{{ len $projects }} repositories</span>
+  </div>
+  {{ partial "project-list.html" $projects }}
+</section>
 {{ end }}
