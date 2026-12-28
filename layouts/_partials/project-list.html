@@ -1,0 +1,21 @@
+{{- /* Specimen catalog grid for open-source projects. */ -}}
+<ul class="project-grid">
+{{- range . }}
+  <li class="project-card">
+    <div class="project-top">
+      <span class="badge s-{{ .Params.status }}">{{ .Params.status }}</span>
+      {{- with .Params.verified_at }}<time class="entry-date" datetime="{{ (time .).Format "2006-01-02" }}">{{ (time .).Format "2006-01-02" }}</time>{{ end }}
+    </div>
+    <h3 class="project-title">
+      <a href="{{ .RelPermalink }}">{{ .Title | markdownify }}</a>
+    </h3>
+    {{- with .Params.summary }}<p class="project-summary">{{ . | markdownify }}</p>{{ end }}
+    {{- with .Params.repo }}
+    <div class="project-foot">
+      <span class="project-repo">{{ strings.TrimPrefix "https://github.com/" . }}</span>
+      <span class="project-arrow" aria-hidden="true">→</span>
+    </div>
+    {{- end }}
+  </li>
+{{- end }}
+</ul>

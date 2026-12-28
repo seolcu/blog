@@ -1,5 +1,21 @@
 {{ define "main" }}
-<h1>{{ .Title }}</h1>
-{{ .Content }}
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="{{ "/" | relURL }}">Home</a>
+  <span aria-hidden="true">/</span>
+  <span aria-current="page">{{ .Title }}</span>
+</nav>
+<header class="section-header">
+  <div class="section-head">
+    <h1>{{ .Title }}</h1>
+    <span class="section-meta">{{ len .Pages }} {{ if eq .Section "projects" }}repositories{{ else }}entries{{ end }}</span>
+  </div>
+  <div class="section-desc">
+    {{ .Content }}
+  </div>
+</header>
+{{- if eq .Section "projects" }}
+{{ partial "project-list.html" .Pages.ByTitle }}
+{{- else }}
 {{ partial "list.html" .Pages.ByTitle }}
+{{- end }}
 {{ end }}
